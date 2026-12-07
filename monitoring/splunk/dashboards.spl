@@ -1,0 +1,9 @@
+index=nextwatt level=ERROR | timechart span=5m count by source
+
+index=nextwatt message="outage_created*" | bin _time span=10m | stats count by _time | where count>20
+
+index=nextwatt message="health_check_failed*" | stats count by source
+
+index=nextwatt message="health_degraded*" | stats count by source
+
+index=nextwatt | stats latest(_time) as last_seen by source

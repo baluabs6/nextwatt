@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" ng-app="nextWattApp">
+<head>
+  <meta charset="utf-8"><title>Next Watt - Grid Operations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="app/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <script src="app/app.js"></script>
+</head>
+<body ng-controller="DashboardCtrl as vm">
+  <header><h1>⚡ Next Watt</h1><span class="muted">Live grid operations · refreshed {{vm.summary.generated_at | date:'mediumTime'}}</span>
+  <nav><a href="/api-auth/login/?next=/">Log in</a> · <a href="/api-auth/logout/?next=/">Log out</a> · <a href="/admin/">Admin</a></nav></header>
+  <main>
+    <section class="cards">
+      <div class="card"><h3>Meters</h3><p>{{vm.summary.meters_total}}</p></div>
+      <div class="card warn"><h3>Offline</h3><p>{{vm.summary.meters_offline}}</p></div>
+      <div class="card bad"><h3>Open outages</h3><p>{{vm.summary.open_outages}}</p></div>
+      <div class="card"><h3>Total kWh</h3><p>{{vm.summary.total_kwh | number:0}}</p></div>
+    </section>
+
+    <section>
+      <h2>Report outage</h2>
+      <form ng-submit="vm.add()" class="row">
+        <input ng-model="vm.form.title" placeholder="Title" required>
+        <input ng-model="vm.form.area" placeholder="Area" required>
+        <select ng-model="vm.form.severity"><option>low</option><option>medium</option><option>high</option></select>
+        <button>Add</button>
+      </form>
+      <p class="error" ng-if="vm.error">{{vm.error}}</p>
+    </section>
+
+    <section>
+      <h2>Outages</h2>
+      <table><tr><th>Title</th><th>Area</th><th>Severity</th><th>Status</th><th></th></tr>
+        <tr ng-repeat="o in vm.outages track by o.id">
+          <td>{{o.title}}</td><td>{{o.area}}</td>
+          <td><span class="tag {{o.severity}}">{{o.severity}}</span></td><td>{{o.status}}</td>
+          <td><button ng-if="o.status==='open'" ng-click="vm.resolve(o)">Resolve</button></td>
+        </tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

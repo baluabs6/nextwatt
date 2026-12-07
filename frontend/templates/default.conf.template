@@ -1,0 +1,15 @@
+server {
+  listen 80;
+  root /usr/share/nginx/html;
+
+  location / {
+    try_files $uri /index.html;
+  }
+
+  location ~ ^/(api|api-auth|admin|static)/ {
+    proxy_pass ${BACKEND_URL};
+    proxy_set_header Host ${BACKEND_HOST};
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_ssl_server_name on;
+  }
+}

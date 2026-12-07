@@ -1,0 +1,11 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#1b2430}
+header{background:#0b3d5c;color:#fff;padding:16px 20px}header h1{margin:0}nav a{color:#cfe8ff;font-size:13px}.muted{opacity:.75;font-size:13px}
+main{padding:16px;max-width:960px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 3px #0002}.card p{font-size:28px;margin:4px 0}
+.card.warn p{color:#b7791f}.card.bad p{color:#c53030}
+.row{display:flex;gap:8px;flex-wrap:wrap}input,select,button{padding:8px;border-radius:6px;border:1px solid #ccd}
+button{background:#0b3d5c;color:#fff;border:0;cursor:pointer}
+table{width:100%;background:#fff;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.tag{padding:2px 8px;border-radius:10px;font-size:12px;background:#e2e8f0}.tag.high{background:#feb2b2}.tag.medium{background:#fbd38d}
+.error{color:#c53030}

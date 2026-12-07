@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: nextwatt
+      POSTGRES_USER: nextwatt
+      POSTGRES_PASSWORD: nextwatt
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextwatt -d nextwatt"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+
+  backend:
+    build: ./backend
+    restart: on-failure
+    environment:
+      DEBUG: "1"
+      ALLOWED_HOSTS: "*"
+      DB_HOST: db
+      REDIS_URL: redis://redis:6379/0
+      SPLUNK_HEC_URL: http://splunk:8088/services/collector
+      SPLUNK_HEC_TOKEN: local-dev-token
+      SPLUNK_INDEX: main
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  splunk:
+    image: splunk/splunk:latest
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_PASSWORD: ChangeMe123!
+      SPLUNK_HEC_TOKEN: local-dev-token
+    ports:
+      - "8000:8000"
+      - "8088:8088"
+
+volumes:
+  pgdata: {}
